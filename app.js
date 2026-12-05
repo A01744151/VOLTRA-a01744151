@@ -147,7 +147,7 @@
   const fmt = (n, digits = 0) => new Intl.NumberFormat('es-MX', { maximumFractionDigits: digits, minimumFractionDigits: digits }).format(n);
   let currentModules = 4, dailyTarget = 5;
   function getScenario() {
-    const consumption = safe(getNum('monthlyKwh', 420), 50, 20000);
+    const consumption = safe(getNum('monthlyKwh', 143.55), 1, 20000);
     const watts = safe(getNum('panelWatt', 540), 100, 1000);
     const hours = safe(getNum('sunHours', 5.2), 2, 8);
     const yieldPct = safe(getNum('performance', 80), 50, 100) / 100;
@@ -180,9 +180,11 @@
     const investment = s.modules * (unitModule + install) + inverter + (batteryCount * batteryPrice) + misc;
     const rate = safe(getNum('electricityRate', 1.5), 0, 100);
     const ownUse = safe(getNum('selfConsumptionPct', 80), 0, 100) / 100;
-    const savings = Math.min(s.consumption, s.production) * ownUse * rate;
+    const savingsKwh = Math.min(s.consumption, s.production * ownUse);
+    const savings = savingsKwh * rate;
     $('quoteTotal').textContent = investment > 0 ? `$${fmt(investment, 2)} MXN` : 'Agrega precios';
     $('monthlySavings').innerHTML = `$${fmt(savings, 2)} <span>MXN/mes</span>`;
+    $('monthlySavingsKwh').textContent = `${fmt(savingsKwh, 1)} kWh/mes de ahorro energético`;
     $('payback').innerHTML = savings > 0 && investment > 0 ? `${fmt(investment / (savings * 12), 1)} <span>años</span>` : '— <span>años</span>';
     const moduleVmp = safe(getNum('moduleVmp', 37.11), 0.1, 100);
     const moduleVoc = safe(getNum('moduleVoc', 44.88), 0.1, 120);
@@ -195,6 +197,13 @@
     $('arrayTopology').textContent = `${s.seriesModules} en serie × ${s.parallelStrings} ${s.parallelStrings === 1 ? 'cadena' : 'cadenas'} (${s.modules} módulos)`;
     $('arrayVoltage').textContent = `${fmt(stringVmp, 1)} / ${fmt(stringVoc, 1)} V`;
     $('arrayCurrent').textContent = `${fmt(arrayImp, 2)} / ${fmt(arrayIsc, 2)} A`;
+    if ($('connectedDemand')) $('connectedDemand').textContent = `${fmt(updateClassroom().connectedKw, 2)} kW`;
+    if ($('batterySizingStatus')) {
+      const autonomy = batteryCount * 2.3 / (s.consumption / 30);
+      $('batterySizingStatus').textContent = `${batteryCount} instaladas / ${recommendedBatteries} recomendadas · ${fmt(autonomy, 2)} días`;
+      $('batterySizingStatus').classList.toggle('status-warning', batteryCount < recommendedBatteries);
+      $('batterySizingStatus').classList.toggle('status-good', batteryCount >= recommendedBatteries);
+    }
     const validVoltage = stringVmp >= 120 && stringVmp <= 430 && stringVoc < 450;
     const validCurrent = arrayImp <= 22 && s.parallelStrings === 1;
     const validPower = s.kwp <= 6;
@@ -227,10 +236,12 @@
       return { name, quantity, watts, hours, daily };
     });
     const daily = items.reduce((sum, item) => sum + item.daily, 0);
+    const connectedKw = items.reduce((sum, item) => sum + item.quantity * item.watts / 1000, 0);
     const monthly = daily * schoolDays;
     $('classDaily').value = fmt(daily, 2);
     $('classMonthly').value = fmt(monthly, 2);
-    return { daily, monthly, items, schoolDays };
+    if ($('classDemand')) $('classDemand').value = fmt(connectedKw, 2);
+    return { daily, monthly, connectedKw, items, schoolDays };
   }
   equipmentRows?.addEventListener('input', updateClassroom);
   equipmentRows?.addEventListener('click', event => {
@@ -264,7 +275,8 @@
     const classroom = updateClassroom();
     const rate = safe(getNum('electricityRate', 1.5), 0, 100);
     const ownUse = safe(getNum('selfConsumptionPct', 80), 0, 100);
-    const savings = Math.min(s.consumption, s.production) * ownUse / 100 * rate;
+    const savingsKwh = Math.min(s.consumption, s.production * ownUse / 100);
+    const savings = savingsKwh * rate;
     const modulePrice = Math.max(0, getNum('modulePrice'));
     const install = Math.max(0, getNum('installPrice'));
     const inverter = Math.max(0, getNum('inverterPrice'));
@@ -292,8 +304,8 @@
       if (pageCommands.length) commands.push(pageCommands.join('\n'));
       pageCommands.length = 0;
       pageCommands.push('0.035 0.15 0.24 rg 0 785 595 57 re f');
-      pdfText(48, 812, 'VOLTRA', 20, true, '0.89 1 0.96');
-      pdfText(48, 795, 'PROPUESTA DE SISTEMA FOTOVOLTAICO', 8, true, '0.72 0.88 0.82');
+      pdfText(48, 812, 'PHOTON LABS', 18, true, '0.89 1 0.96');
+      pdfText(48, 795, 'PROPUESTA FOTOVOLTAICA · VOLTRA', 8, true, '0.72 0.88 0.82');
       pageCommands.push('0.76 0.91 0.84 RG 48 42 m 547 42 l S');
       y = 765;
     };
@@ -320,14 +332,16 @@
       pageCommands.push(`${color} rg 48 ${y-13} ${width.toFixed(2)} 7 re f`); y-=25;
     };
     newPage();
-    pdfText(48,y,'Cotizacion personalizada',23,true,'0.035 0.15 0.24'); y-=28;
-    line(`Fecha de elaboracion: ${date}`,9,false,'0.35 0.44 0.48'); gap(6);
+    pdfText(48,y,'Propuesta técnica-comercial',23,true,'0.035 0.15 0.24'); y-=28;
+    line(`Fecha de elaboración: ${date}`,9,false,'0.35 0.44 0.48');
+    line('Elaborado por Enrique Martínez · Matrícula A01744151',10,true,'0.04 0.53 0.39'); gap(6);
     section('Datos del cliente'); contact.forEach(item=>line(item,10));
     section('Resumen de la propuesta');
     key('Consumo de referencia',`${fmt(s.consumption,2)} kWh/mes`);
     key('Generacion fotovoltaica estimada',`${fmt(s.production,1)} kWh/mes`);
     key('Cobertura aproximada',`${fmt(s.production/s.consumption*100)}%`);
     key('Inversion estimada',`$${fmt(investment,2)} MXN`);
+    key('Ahorro de energia estimado',`${fmt(savingsKwh,1)} kWh/mes`);
     key('Ahorro mensual estimado',`$${fmt(savings,2)} MXN`);
     key('Recuperacion simple',payback?`${fmt(payback,1)} anos`:'No disponible');
     gap(7);
@@ -335,7 +349,7 @@
     bar('Consumo mensual',s.consumption,chartMax,'0.12 0.34 0.49');
     bar('Generacion mensual',s.production,chartMax,'0.06 0.66 0.49');
     section('Inventario demostrativo del aula');
-    line(`${fmt(classroom.daily,2)} kWh/dia · ${fmt(classroom.monthly,2)} kWh/mes · ${classroom.schoolDays} dias de clase`,9,true);
+    line(`Demanda conectada estimada: ${fmt(classroom.connectedKw,2)} kW. Consumo: ${fmt(classroom.daily,2)} kWh/dia · ${fmt(classroom.monthly,2)} kWh/mes · ${classroom.schoolDays} dias de clase`,9,true);
     classroom.items.forEach(item=>line(`${item.name}: ${fmt(item.quantity)} equipo(s) x ${fmt(item.watts)} W x ${fmt(item.hours,1)} h/dia = ${fmt(item.daily,2)} kWh/dia`,9));
     line('El inventario es editable y demostrativo; no representa mediciones reales hasta ser validado.',8,false,'0.39 0.45 0.48');
     section('Arreglo fotovoltaico');
@@ -359,11 +373,12 @@
     key('Estructura, protecciones y otros costos',`$${fmt(misc,2)} MXN`);
     line(`TOTAL DE REFERENCIA: $${fmt(investment,2)} MXN`,15,true,'0.035 0.48 0.36');
     key('Tarifa editable',`$${fmt(rate,2)} MXN/kWh · autoconsumo supuesto ${fmt(ownUse)}%`);
+    key('Ahorro de energia mensual estimado',`${fmt(savingsKwh,1)} kWh/mes`);
     key('Ahorro anual estimado',`$${fmt(savings*12,2)} MXN`);
     section('Supuestos y referencias');
     line(`Estimacion preliminar con ${fmt(s.hours,1)} horas solares pico al dia y rendimiento de ${fmt(s.yieldPct*100)}%. El ahorro usa la tarifa media editable y el autoconsumo indicado.`,9);
     line('No incluye cargos fijos, degradacion, mantenimiento, financiamiento, permisos, impuestos o compensacion de excedentes. Importes de referencia sujetos a existencias, envio, aduana e instalacion.',9);
-    line(`Referencias: LONGi ${panel.techSourceUrl || ''}`,8);
+    line(`Ficha tecnica del modulo ${panel.brand}: ${panel.techSourceUrl || 'verificar con proveedor'}`,8);
     line('Inversor: es.growatt.com/products/spf-3000-5000-es · Bateria: es.growatt.com/products/bateria-ark-bt',8);
     line('Precios y datos de catalogo consultados el 2 de diciembre de 2026. Cotizacion sujeta a validacion de ubicacion y visita tecnica.',8,false,'0.39 0.45 0.48');
     commands.push(pageCommands.join('\n'));

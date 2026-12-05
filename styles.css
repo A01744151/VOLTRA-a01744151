@@ -67,6 +67,8 @@
 .quote-result{align-self:start}
 .quote-result:after{width:280px;height:280px;right:-140px;top:-150px}
 .quote-form .field-pair input[type=tel],.quote-form .field-pair input[type=email]{display:block;width:100%;height:43px;margin-top:8px;padding:0 12px;border:1px solid #dce6df;border-radius:5px;background:#fff;color:#123047;font-size:14px;font-weight:600}
+.savings-energy{margin-top:4px;color:#8ce4ba!important;font:8px var(--mono)!important;letter-spacing:.02em!important}
+.classroom-totals{flex-wrap:wrap}
 /* Technical study case, electrical sizing, verified sources, and report controls */
 .quote-form>.field-label>input:not([type=checkbox]),.quote-form>.field-label>input[type=text]{display:block;width:100%;height:43px;margin-top:8px;padding:0 12px;border:1px solid #dce6df;border-radius:5px;background:#fff;color:#123047;font-weight:700;font-size:14px}
 .field-pair input[type=text]{width:100%;height:43px;margin-top:8px;padding:0 12px;border:1px solid #dce6df;border-radius:5px;background:#fff;color:#123047;font-size:14px;font-weight:600}
