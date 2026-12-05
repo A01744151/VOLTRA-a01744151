@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071e3a">
+  <meta name="description" content="VOLTRA: dimensiona tu sistema fotovoltaico, compara módulos solares y prepara una estimación personalizada.">
+  <title>VOLTRA | A01744151 · Cotizador solar</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23071e3a'/%3E%3Cpath d='M13 17h12l8 25 8-25h11L38 51H27z' fill='%237de3a0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <div class="intro" id="intro" aria-label="Presentación de VOLTRA" aria-hidden="false">
+    <div class="intro-grid"></div>
+    <div class="intro-content">
+      <div class="intro-mark" aria-hidden="true"><span>V</span><i></i></div>
+      <p class="intro-kicker">ENERGÍA DISEÑADA CON DATOS</p>
+      <p class="intro-wordmark">VOLTRA<span>.</span></p>
+      <p class="intro-id">A01744151</p>
+      <p class="intro-caption">Tu consumo. Una solución más clara.</p>
+      <div class="intro-progress"><span></span></div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#inicio" aria-label="VOLTRA, matrícula A01744151, inicio">
+        <span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M6 9h8l6 19 6-19h8L23 33h-7L6 9Z"/><path d="m23 18 6 1-5 8-1-5-5-1 5-8v5Z" class="brand-bolt"/></svg></span>
+        <span class="brand-name">VOLTRA<span>.</span><small>A01744151</small></span>
+      </a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="#cotizador">Cotizador</a><a href="#caso-aula">Caso de aula</a><a href="#modelos">Paneles</a><a href="#componentes">Sistema</a><a href="laboratorio.html">Laboratorio</a>
+      </nav>
+      <a class="header-cta" href="#cotizador">Diseñar sistema <span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="inicio">
+      <div class="hero-glow"></div>
+      <div class="hero-grid-pattern"></div>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> SOLUCIONES FOTOVOLTAICAS</div>
+          <h1>Diseña un sistema solar<br>con <em>datos claros.</em></h1>
+          <p class="hero-lead">Compara módulos, estima la capacidad que necesitas y prepara una propuesta inicial para tu hogar o negocio.</p>
+          <div class="hero-actions"><a class="button button-primary" href="#cotizador">Cotizar mi sistema <span aria-hidden="true">↗</span></a></div>
+          <div class="hero-trust"><span><i>✓</i> Modelos comparables</span><span><i>✓</i> Variables configurables</span><span><i>✓</i> Estimación transparente</span></div>
+        </div>
+        <div class="hero-art" id="heroSolarSim" data-sun-position="midday" aria-label="Simulación visual de radiación solar sobre un panel fotovoltaico">
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+          <div class="sunlight-beam" aria-hidden="true"></div>
+          <div class="sun-core"><span>SOL<br><b>RADIACIÓN</b></span><i></i></div>
+          <div class="solar-array" aria-hidden="true"><div class="array-shine"></div><div class="array-cells"></div><div class="array-leg"></div></div>
+          <div class="energy-line line-one"><span></span><span></span><span></span></div>
+          <div class="energy-line line-two"><span></span><span></span></div>
+          <div class="floating-stat stat-top"><span class="stat-icon">☀</span><span><small>EXPOSICIÓN SOLAR</small><b id="sunPositionName">Mediodía · sol alto</b></span></div>
+          <div class="floating-stat stat-bottom"><span class="pulse-dot"></span><span><small>CONVERSIÓN FOTOVOLTAICA</small><b>Radiación a energía</b></span><span class="mini-chart"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="hero-art-label">RADIACIÓN SOLAR · MÓDULO · ENERGÍA</div>
+          <div class="solar-sim-card">
+            <div class="solar-sim-heading"><span>SIMULACIÓN VISUAL</span><b>Ángulo del sol</b></div>
+            <label class="visually-hidden" for="sunPosition">Posición solar, de mañana a tarde</label>
+            <input id="sunPosition" type="range" min="0" max="2" step="1" value="1" aria-describedby="sunPositionHelp">
+            <div class="solar-time-labels"><span>Mañana</span><span>Mediodía</span><span>Tarde</span></div>
+            <p class="solar-sim-status" id="sunPositionHelp" aria-live="polite">Sol alto · mayor incidencia directa</p>
+            <small>Visual ilustrativo; la generación real depende de ubicación, clima, orientación y sombras.</small>
+          </div>
+        </div>
+      </div>
+      <div class="container hero-bottom"><span>UNA RUTA CLARA PARA TU PROPUESTA</span><div><b>01</b> Define tu consumo <i></i><b>02</b> Elige tus módulos <i></i><b>03</b> Revisa la estimación</div></div>
+    </section>
+
+    <section class="intro-strip" id="como-funciona"><div class="container strip-inner"><div class="strip-title"><span class="section-tag">TU PROPUESTA</span><h2>Del consumo<br><em>a una solución solar.</em></h2></div><div class="method-card"><span class="method-num">01</span><div><h3>Comparte tu consumo</h3><p>Usa tu recibo de energía para iniciar el dimensionamiento.</p></div><span class="method-mark">◎</span></div><div class="method-card"><span class="method-num">02</span><div><h3>Selecciona tus módulos</h3><p>Compara modelos y define la potencia de tu sistema.</p></div><span class="method-mark">⌁</span></div><div class="method-card"><span class="method-num">03</span><div><h3>Revisa la estimación</h3><p>Ajusta costos y supuestos antes de solicitar una propuesta final.</p></div><span class="method-mark">↗</span></div></div></section>
+
+    <section class="section quote-section" id="cotizador">
+      <div class="container">
+        <div class="section-heading heading-row"><div><span class="section-tag">01 / COTIZADOR</span><h2>Configura tu <em>sistema.</em></h2><p>Indica tu consumo, elige un modelo de panel y personaliza los costos para obtener una estimación inicial.</p></div><div class="estimate-badge"><span class="badge-icon">✳</span><span><b>Estimación personalizada</b><small>Requiere validación técnica final</small></span></div></div>
+        <div class="quote-layout">
+          <form class="quote-form" id="quoteForm">
+            <div class="form-header"><span>CONFIGURA EL ESCENARIO</span><span class="step-pill">DATOS DEL SISTEMA</span></div>
+            <label class="field-label" for="monthlyKwh">Consumo de energía mensual <span>kWh</span></label>
+            <div class="number-field"><input id="monthlyKwh" type="number" min="50" max="20000" value="143.55" step="1" inputmode="decimal"><span>kWh / mes</span></div>
+            <p class="field-help">Escenario inicial: corresponde al inventario demostrativo del aula (22 días de clase). Puedes sustituirlo por tu recibo o medición real.</p>
+            <input id="panelWatt" type="hidden" value="540">
+            <div class="selected-panel-summary"><div><span class="selected-panel-kicker">MÓDULO SELECCIONADO</span><b id="selectedPanelLabel">LONGi · Hi-MO X10 Light · 540 W</b></div><a href="#modelos">Cambiar modelo</a></div>
+            <div class="field-pair"><label class="field-label" for="sunHours">Horas solares pico <span>h/día</span><input id="sunHours" type="number" min="2" max="8" value="5.2" step="0.1" inputmode="decimal"></label><label class="field-label" for="electricityRate">Costo promedio de energía <span>MXN/kWh</span><div class="money-input"><b>$</b><input id="electricityRate" type="number" min="0" max="100" value="1.5" step="0.05" inputmode="decimal"></div></label></div>
+            <label class="field-label" for="selfConsumptionPct">Porcentaje de energía solar usada directamente <span id="selfConsumptionValue">80%</span></label><div class="range-wrap"><input id="selfConsumptionPct" type="range" min="0" max="100" value="80"><div class="range-scale"><span>0%</span><span>100%</span></div></div><p class="field-help">Supuesto editable para el ahorro; no modela tarifas por bloques ni cargos fijos de CFE. Usa el costo promedio de tu recibo.</p>
+            <label class="field-label" for="performance">Rendimiento del sistema <span id="performanceValue">80%</span></label>
+            <div class="range-wrap"><input id="performance" type="range" min="65" max="90" value="80"><div class="range-scale"><span>65%</span><span>90%</span></div></div>
+            <div class="form-divider"><span>ARREGLO ELÉCTRICO</span></div>
+            <label class="field-label" for="modulesPerString">Módulos conectados en serie por cadena <span>paneles / cadena</span><input id="modulesPerString" type="number" min="1" max="20" value="4" step="1" inputmode="numeric"></label>
+            <div class="field-pair electrical-inputs"><label class="field-label" for="moduleVmp">Vmp del módulo <span>V</span><input id="moduleVmp" type="number" min="1" max="100" value="37.11" step="0.01"></label><label class="field-label" for="moduleVoc">Voc del módulo <span>V</span><input id="moduleVoc" type="number" min="1" max="120" value="44.88" step="0.01"></label></div>
+            <div class="field-pair electrical-inputs"><label class="field-label" for="moduleImp">Imp del módulo <span>A</span><input id="moduleImp" type="number" min="0.1" max="30" value="14.55" step="0.01"></label><label class="field-label" for="moduleIsc">Isc del módulo <span>A</span><input id="moduleIsc" type="number" min="0.1" max="35" value="15.25" step="0.01"></label></div>
+            <p class="field-help" id="electricalDataNote">Los valores iniciales corresponden al LONGi LR7-60HVHL-540M. Al elegir otro modelo, actualízalos con su ficha. Las cadenas en paralelo elevan la corriente.</p>
+            <label class="spec-confirm"><input id="confirmModuleSpecs" type="checkbox" checked> Confirmo que estos valores eléctricos corresponden al módulo seleccionado.</label>
+            <div class="form-divider"><span>AGREGA PRECIOS PARA COTIZAR</span></div>
+            <div class="field-pair price-pair">
+              <label class="field-label" for="modulePrice">Precio por módulo <span>MXN</span><div class="money-input"><b>$</b><input id="modulePrice" type="number" min="0" value="2650" step="100" inputmode="decimal"></div></label>
+              <label class="field-label" for="installPrice">Instalación por módulo <span>MXN</span><div class="money-input"><b>$</b><input id="installPrice" type="number" min="0" value="0" step="100" inputmode="decimal"></div></label>
+            </div>
+            <div class="field-pair"><label class="field-label" for="inverterPrice">Inversor Growatt SPF 5000 ES <span>MXN</span><div class="money-input"><b>$</b><input id="inverterPrice" type="number" min="0" value="26381" step="100" inputmode="decimal"></div></label><label class="field-label" for="batteryPrice">Batería Growatt ARK 2.5L-A1 <span>MXN / unidad</span><div class="money-input"><b>$</b><input id="batteryPrice" type="number" min="0" value="19164.45" step="100" inputmode="decimal"></div></label></div>
+            <div class="field-pair"><label class="field-label" for="targetAutonomyDays">Autonomía de batería deseada <span>días</span><input id="targetAutonomyDays" type="number" min="0" max="5" value="0.5" step="0.25" inputmode="decimal"></label><label class="field-label" for="batteryCount">Cantidad instalada de baterías <span id="batteryRecommendation">2 recomendadas</span><input id="batteryCount" type="number" min="0" max="20" value="2" step="1" inputmode="numeric"></label></div>
+            <p class="field-help">La recomendación se calcula con 2.30 kWh utilizables por batería ARK y el consumo diario estimado. Ajusta cantidad y autonomía según cargas críticas y diseño final.</p>
+            <div class="field-pair"><label class="field-label" for="miscPrice">Estructura, protecciones e instalación <span>MXN</span><div class="money-input"><b>$</b><input id="miscPrice" type="number" min="0" value="0" step="500" inputmode="decimal"></div></label></div>
+            <div class="form-divider"><span>DATOS DE CONTACTO DEL CLIENTE</span></div>
+            <label class="field-label" for="clientName">Nombre<input id="clientName" type="text" maxlength="90" placeholder="Nombre del cliente"></label>
+            <div class="field-pair"><label class="field-label" for="clientPhone">Número celular<input id="clientPhone" type="tel" maxlength="25" placeholder="667 000 0000"></label><label class="field-label" for="clientEmail">Correo electrónico<input id="clientEmail" type="email" maxlength="100" placeholder="cliente@correo.com"></label></div>
+            <label class="field-label" for="clientAddress">Ubicación del proyecto <span>opcional</span><input id="clientAddress" type="text" maxlength="120" placeholder="Ciudad, estado"></label>
+            <div class="form-note"><span>ⓘ</span> Referencias consultadas el 2 de diciembre de 2026. El precio del inversor SPF 5000 ES es de importación y excluye envío y aduana; la batería ARK2.5LA1 figura bajo pedido. Confirma existencias, impuestos y costos de instalación antes de presentar la propuesta.</div>
+          </form>
+          <div class="quote-result" aria-live="polite" aria-atomic="true">
+            <div class="result-top"><div><span class="result-kicker">TU ESCENARIO SOLAR</span><h3>Dimensionamiento estimado</h3></div><span class="live-chip"><i></i> EN VIVO</span></div>
+            <div class="result-main"><div class="result-number"><strong id="moduleCount">7</strong><span>módulos<br>estimados</span></div><div class="result-capacity"><small>CAPACIDAD DEL ARREGLO</small><b id="systemSize">3.78 <span>kWp</span></b><div class="capacity-bar"><i id="capacityBar"></i></div></div></div>
+            <div class="result-stats"><div><small>Generación estimada</small><b id="monthlyProduction">472 <span>kWh/mes</span></b></div><div><small>Cobertura energética</small><b id="coverage">112 <span>% aprox.</span></b></div><div><small>Ahorro mensual estimado</small><b id="monthlySavings">$0 <span>MXN</span></b></div><div><small>Recuperación simple</small><b id="payback">— <span>años</span></b></div></div>
+            <div class="electrical-summary" id="electricalSummary" aria-live="polite"><div><span>CONFIGURACIÓN DEL ARREGLO</span><b id="arrayTopology">7 en serie × 1 cadena</b></div><div><span>Vmp / Voc estimados</span><b id="arrayVoltage">259.8 / 314.2 V</b></div><div><span>Imp / Isc estimados</span><b id="arrayCurrent">14.55 / 15.25 A</b></div><div><span>COMPATIBILIDAD CON SPF 5000 ES</span><b id="compatibilityStatus">Revisando</b></div></div>
+            <div class="production-visual"><div class="visual-label"><span>PERFIL DE GENERACIÓN ESTIMADO</span><span id="dailyProduction">15.7 kWh</span></div><svg viewBox="0 0 520 118" role="img" aria-label="Curva estimada de generación solar durante un día"><defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#80e3a0" stop-opacity=".36"/><stop offset="1" stop-color="#80e3a0" stop-opacity="0"/></linearGradient></defs><path class="chart-area" d="M0 110 C36 108 58 100 88 83 C126 60 146 36 182 24 C218 10 242 7 265 8 C302 9 327 26 354 48 C385 72 411 92 449 102 C473 108 496 110 520 110 L520 118 L0 118Z"/><path class="chart-line" d="M0 110 C36 108 58 100 88 83 C126 60 146 36 182 24 C218 10 242 7 265 8 C302 9 327 26 354 48 C385 72 411 92 449 102 C473 108 496 110 520 110"/><line x1="0" y1="110" x2="520" y2="110" class="chart-axis"/></svg><div class="chart-times"><span>6:00</span><span>9:00</span><span>12:00</span><span>15:00</span><span>18:00</span></div></div>
+            <div class="quote-total"><div><small>INVERSIÓN DE REFERENCIA</small><b id="quoteTotal">$0 MXN</b></div><button class="button button-outline" id="printQuote" type="button">Generar propuesta PDF <span aria-hidden="true">⤓</span></button></div>
+            <p class="result-disclaimer">Estimación preliminar. El total suma solo los importes ingresados; la propuesta final requiere revisar ubicación, sombras, estructura, equipos y condiciones de interconexión.</p>
+          </div>
+        </div>
+        <div class="formula-note"><span class="formula-icon">ƒx</span><span><b>¿Cómo se estima?</b> Energía mensual ≈ potencia del arreglo × horas solares pico × días × rendimiento ingresado. El número de módulos se redondea hacia arriba para alcanzar el consumo indicado.</span><a href="#simulador">Ver simulador</a></div>
+      </div>
+    </section>
+
+    <section class="section classroom-section" id="caso-aula">
+      <div class="container">
+        <div class="section-heading heading-row"><div><span class="section-tag">CASO DE ESTUDIO · PHOTON LABS</span><h2>Consumo eléctrico<br>del <em>aula escolar.</em></h2><p>Inventario demostrativo y editable para estimar la energía que usan los equipos durante una jornada escolar.</p></div><span class="estimate-badge classroom-badge"><span class="badge-icon">▦</span><span><b>Escenario de ejemplo</b><small>Sustituye las cantidades por tu levantamiento real</small></span></span></div>
+        <div class="classroom-card">
+          <div class="classroom-toolbar"><div><b>Inventario de cargas</b><small>Consumo = cantidad × potencia × horas de uso</small></div><label for="schoolDays">Días de clase / mes <input id="schoolDays" type="number" min="1" max="31" value="22"></label></div>
+          <div class="table-scroll"><table class="equipment-table"><thead><tr><th>Equipo</th><th>Cantidad</th><th>Potencia (W)</th><th>Uso (h/día)</th><th>Energía (kWh/día)</th><th></th></tr></thead><tbody id="equipmentRows">
+            <tr><td><input aria-label="Nombre del equipo" value="Luminarias LED"></td><td><input aria-label="Cantidad de luminarias" type="number" min="0" value="8"></td><td><input aria-label="Potencia de luminaria" type="number" min="0" value="20"></td><td><input aria-label="Horas de uso de luminarias" type="number" min="0" max="24" step="0.5" value="6"></td><td class="row-energy">0.96</td><td></td></tr>
+            <tr><td><input aria-label="Nombre del equipo" value="Proyector"></td><td><input aria-label="Cantidad de proyectores" type="number" min="0" value="1"></td><td><input aria-label="Potencia de proyector" type="number" min="0" value="300"></td><td><input aria-label="Horas de uso del proyector" type="number" min="0" max="24" step="0.5" value="4"></td><td class="row-energy">1.20</td><td></td></tr>
+            <tr><td><input aria-label="Nombre del equipo" value="Computadora docente"></td><td><input aria-label="Cantidad de computadoras docentes" type="number" min="0" value="1"></td><td><input aria-label="Potencia de computadora docente" type="number" min="0" value="65"></td><td><input aria-label="Horas de uso de computadora docente" type="number" min="0" max="24" step="0.5" value="6"></td><td class="row-energy">0.39</td><td></td></tr>
+            <tr><td><input aria-label="Nombre del equipo" value="Laptops de alumnos"></td><td><input aria-label="Cantidad de laptops" type="number" min="0" value="25"></td><td><input aria-label="Potencia de laptop" type="number" min="0" value="45"></td><td><input aria-label="Horas de uso de laptops" type="number" min="0" max="24" step="0.5" value="3"></td><td class="row-energy">3.38</td><td></td></tr>
+            <tr><td><input aria-label="Nombre del equipo" value="Ventiladores"></td><td><input aria-label="Cantidad de ventiladores" type="number" min="0" value="2"></td><td><input aria-label="Potencia de ventilador" type="number" min="0" value="60"></td><td><input aria-label="Horas de uso de ventiladores" type="number" min="0" max="24" step="0.5" value="5"></td><td class="row-energy">0.60</td><td></td></tr>
+          </tbody></table></div>
+          <div class="classroom-bottom"><button type="button" class="add-equipment" id="addEquipment">＋ Agregar equipo</button><div class="classroom-totals"><span><small>Energía diaria</small><b><output id="classDaily">6.53</output> kWh</b></span><span><small>Consumo mensual estimado</small><b><output id="classMonthly">143.55</output> kWh</b></span><button type="button" class="button button-primary" id="applyClassroom">Usar en cotizador</button></div></div>
+          <p class="case-disclaimer">Escenario demostrativo con valores de ejemplo, no mediciones reales del aula. El resultado no incluye cargas omitidas, pérdidas de cableado ni cambios de horario.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section model-catalog-section" id="modelos">
+      <div class="container">
+        <div class="section-heading model-catalog-heading"><div><span class="section-tag">02 / CATÁLOGO DE MÓDULOS</span><h2>Encuentra el panel<br><em>para tu sistema.</em></h2></div><p>Modelos comerciales con precios publicados por proveedores, consultados el 2 de diciembre de 2026. La disponibilidad, impuestos, envío y precio final pueden cambiar.</p></div>
+        <div class="model-catalog-toolbar"><div class="model-filters" role="group" aria-label="Filtrar modelos de panel"><button type="button" class="model-filter active" data-filter="all" aria-pressed="true">Todos</button><button type="button" class="model-filter" data-filter="LONGi" aria-pressed="false">LONGi</button><button type="button" class="model-filter" data-filter="Leapton" aria-pressed="false">Leapton</button><button type="button" class="model-filter" data-filter="custom" aria-pressed="false">Personalizados</button></div><button class="add-panel-button" id="openCustomPanel" type="button">＋ Agregar mi panel</button></div>
+        <div class="model-grid" id="panelCatalogGrid" aria-live="polite"></div>
+        <p class="model-catalog-note">Cada ficha incluye enlace al proveedor de referencia. Verifica disponibilidad, impuestos, envío, garantía y compatibilidad antes de comprar. <a href="https://www.longi.com/mx/products/modules/hi-mo-x10-guardian-light-design/" target="_blank" rel="noopener">Ficha oficial LONGi</a> · <a href="https://rimeit.mx/marcas/leapton/modulos-solares" target="_blank" rel="noopener">Catálogo Leapton</a> · <a href="https://stratech.com.mx/tienda/marca/longi" target="_blank" rel="noopener">Catálogo LONGi / Stratech</a>.</p>
+      </div>
+    </section>
+    <dialog class="custom-panel-dialog" id="customPanelDialog" aria-labelledby="customPanelTitle">
+      <form id="customPanelForm" method="dialog">
+        <div class="dialog-heading"><div><span class="section-tag">CATÁLOGO PERSONAL</span><h2 id="customPanelTitle">Agregar un panel</h2></div><button class="dialog-close" type="button" id="closeCustomPanel" aria-label="Cerrar">×</button></div>
+        <label class="field-label" for="customBrand">Fabricante<input id="customBrand" name="brand" required maxlength="40" placeholder="Ej. Fabricante"></label>
+        <label class="field-label" for="customModel">Modelo<input id="customModel" name="model" required maxlength="70" placeholder="Serie o modelo"></label>
+        <div class="field-pair"><label class="field-label" for="customWatts">Potencia nominal <span>Wp</span><input id="customWatts" name="watts" type="number" min="100" max="1000" required placeholder="550"></label><label class="field-label" for="customTech">Tecnología<input id="customTech" name="technology" maxlength="40" placeholder="Opcional"></label></div>
+        <div class="field-pair"><label class="field-label" for="customVmp">Vmp <span>V · ficha técnica</span><input id="customVmp" name="vmp" type="number" min="0" step="0.01" placeholder="Opcional"></label><label class="field-label" for="customVoc">Voc <span>V · ficha técnica</span><input id="customVoc" name="voc" type="number" min="0" step="0.01" placeholder="Opcional"></label></div>
+        <div class="field-pair"><label class="field-label" for="customImp">Imp <span>A · ficha técnica</span><input id="customImp" name="imp" type="number" min="0" step="0.01" placeholder="Opcional"></label><label class="field-label" for="customIsc">Isc <span>A · ficha técnica</span><input id="customIsc" name="isc" type="number" min="0" step="0.01" placeholder="Opcional"></label></div>
+        <label class="field-label" for="customPrice">Precio unitario de referencia <span>MXN</span><input id="customPrice" name="price" type="number" min="0" step="50" placeholder="Opcional"></label>
+        <p class="dialog-note">Se guardará en este navegador para que puedas seleccionarlo en el cotizador.</p>
+        <div class="dialog-actions"><button class="dialog-cancel" type="button" id="cancelCustomPanel">Cancelar</button><button class="button button-primary" type="submit">Guardar panel</button></div>
+      </form>
+    </dialog>
+
+    <section class="section catalog-section" id="componentes">
+      <div class="container">
+        <div class="section-heading heading-row"><div><span class="section-tag">03 / COMPONENTES</span><h2>Conoce las piezas<br>del <em>sistema.</em></h2><p>Revisa la función de los principales componentes y considera cuáles requiere tu instalación.</p></div><span class="catalog-label"><i></i> SISTEMA FOTOVOLTAICO<br><small>Módulos · inversor · almacenamiento</small></span></div>
+        <button class="catalog-drawer-toggle" id="catalogDrawerToggle" type="button" aria-expanded="false" aria-controls="catalogDrawer"><span>Ver información de las tres piezas</span><span class="drawer-chevron" aria-hidden="true">⌄</span></button>
+        <div class="catalog-drawer-panel" id="catalogDrawer" aria-hidden="true" inert>
+          <div class="catalog-drawer-inner">
+        <div class="catalog-grid">
+          <article class="product-card panel-card"><div class="product-visual panel-visual"><span class="product-category">MÓDULO FV</span><div class="module-illustration"><div class="module-cell-grid"></div><span class="module-glint"></span></div><span class="visual-caption">CELDAS FOTOVOLTAICAS</span></div><div class="product-body"><div class="product-title"><div><small>COMPONENTE DEL SISTEMA</small><h3>Módulo LONGi LR7-60HVHL-540M</h3></div><span class="product-icon">▦</span></div><p>Convierte la radiación solar en corriente directa. Es el módulo técnico de referencia para el cálculo eléctrico del arreglo.</p><p class="product-detail">Datos STC: 540 W, Vmp 37.11 V, Voc 44.88 V, Imp 14.55 A e Isc 15.25 A. Si seleccionas otro modelo, captura sus valores en la ficha técnica antes de validar el arreglo.</p><div class="spec-row"><div><small>Potencia / eficiencia máx.</small><b>540 W / 23.9%</b></div><div><small>Tecnología</small><b>HPBC 2.0</b></div></div><a class="product-action" href="https://www.longi.com/mx/products/modules/hi-mo-x10-guardian-light-design/" target="_blank" rel="noopener">Ficha técnica oficial <span>↗</span></a></div></article>
+          <article class="product-card inverter-card"><div class="product-visual inverter-visual"><span class="product-category">INVERSOR / CARGADOR</span><div class="inverter-illustration"><div class="inverter-screen"><i></i><b>DC <span>→</span> AC</b><small>VOLTRA / SISTEMA</small></div><div class="inverter-light"></div></div><span class="visual-caption">CONVERSIÓN DE ENERGÍA</span></div><div class="product-body"><div class="product-title"><div><small>COMPONENTE DEL SISTEMA</small><h3>Growatt SPF 5000 ES</h3></div><span class="product-icon">⌁</span></div><p>Convierte corriente directa en corriente alterna y administra el sistema aislado con batería.</p><p class="product-detail">Referencia: salida 5 kW, banco de 48 V, arreglo FV máx. 6 kW, MPPT 120–430 Vcc y Voc máx. 450 Vcc. Un MPPT / una cadena: verifica corriente y configuración del fabricante.</p><div class="spec-row"><div><small>Potencia de salida</small><b>5,000 W</b></div><div><small>Arreglo FV máx.</small><b>6,000 W</b></div></div><a class="component-source" href="https://www.ubuy.com.mx/sp/product/U006FWM9I-growatt-5kw-off-grid-inverter-mppt-charger-48v-230vac-wi-fi-hybrid-spf5000-es-opens-in-a-new-window-or-tab" target="_blank" rel="noopener">Precio de referencia: $26,381 MXN · importación</a><a class="product-action" href="https://es.growatt.com/products/spf-3000-5000-es" target="_blank" rel="noopener">Ficha oficial Growatt <span>↗</span></a></div></article>
+          <article class="product-card storage-card"><div class="product-visual storage-visual"><span class="product-category">ALMACENAMIENTO</span><div class="battery-illustration"><div class="battery-top"></div><div class="battery-body"><span class="battery-cell"></span><span class="battery-cell"></span><span class="battery-cell"></span><i>+</i></div><div class="battery-base"></div></div><span class="visual-caption">USO DE ENERGÍA ALMACENADA</span></div><div class="product-body"><div class="product-title"><div><small>BANCO DE BATERÍAS</small><h3>Growatt ARK 2.5L-A1</h3></div><span class="product-icon">▰</span></div><p>Almacena energía solar para usarla fuera del horario de generación o durante cortes, según el diseño.</p><p class="product-detail">Módulo LFP de 48 V, 2.56 kWh nominales y aproximadamente 2.30 kWh utilizables. La compatibilidad de comunicación BMS, corriente y autonomía debe confirmarse con el distribuidor.</p><div class="spec-row"><div><small>Energía nominal</small><b>2.56 kWh</b></div><div><small>Energía utilizable</small><b>2.30 kWh</b></div></div><a class="component-source" href="https://techstore.mx/producto/201433-growatt-ark2-5la1-bateria-de-litio-lifepo4-48vdc-2-56kwh" target="_blank" rel="noopener">Precio de referencia: $19,164.45 MXN · bajo pedido</a><a class="product-action" href="https://es.growatt.com/products/bater%C3%ADa-ark-bt" target="_blank" rel="noopener">Ficha oficial Growatt <span>↗</span></a></div></article>
+        </div>
+        <p class="catalog-footnote">* Características mostradas con fin ilustrativo, no corresponden a una ficha técnica ni a una marca comercial. Valida compatibilidad, garantías, certificaciones y precio con el proveedor antes de una compra.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lab-section" id="simulador">
+      <div class="lab-glow"></div><div class="container lab-layout">
+        <div class="lab-copy"><span class="section-tag section-tag-light">04 / SIMULADOR SOLAR</span><h2>Prueba escenarios.<br><em>Compara resultados.</em></h2><p>Observa cómo la potencia, las horas solares y el rendimiento estimado modifican la generación diaria.</p><div class="lab-legend"><span><i class="legend-sun"></i> Energía estimada</span><span><i class="legend-consumption"></i> Meta diaria</span></div><div class="lab-callout"><span>↗</span><p>Ajusta los controles para comparar escenarios con los datos de tu propuesta.</p></div></div>
+        <div class="lab-panel"><div class="lab-panel-head"><div><span>SIMULADOR EN VIVO</span><h3>Generación vs. objetivo</h3></div><div class="lab-toggle" role="group" aria-label="Cantidad de módulos"><button type="button" class="lab-count" data-count="4">4 módulos</button><button type="button" class="lab-count active" data-count="8">8 módulos</button><button type="button" class="lab-count" data-count="12">12 módulos</button></div></div>
+          <div class="lab-chart-wrap"><div class="lab-value"><b id="labDaily">57.2</b><span>kWh / día<br>estimados</span></div><svg id="labChart" viewBox="0 0 600 240" role="img" aria-label="Gráfica de generación solar interactiva"><defs><linearGradient id="labFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8be6aa" stop-opacity=".25"/><stop offset="1" stop-color="#8be6aa" stop-opacity="0"/></linearGradient></defs><line x1="0" y1="45" x2="600" y2="45" class="lab-gridline"/><line x1="0" y1="105" x2="600" y2="105" class="lab-gridline"/><line x1="0" y1="165" x2="600" y2="165" class="lab-gridline"/><path id="labArea" class="lab-area" d=""/><path id="labCurve" class="lab-curve" d=""/><line id="targetLine" x1="0" y1="150" x2="600" y2="150" class="target-line"/></svg><div class="lab-chart-labels"><span>6:00</span><span>9:00</span><span>12:00</span><span>15:00</span><span>18:00</span></div></div>
+          <div class="lab-controls"><label for="labWatt"><span>Potencia del módulo</span><b><span id="labWattText">550</span> W</b><input id="labWatt" type="range" min="350" max="700" step="10" value="550"></label><label for="labHours"><span>Horas solares pico</span><b><span id="labHoursText">5.2</span> h</b><input id="labHours" type="range" min="3" max="7" step="0.1" value="5.2"></label><label for="labYield"><span>Rendimiento</span><b><span id="labYieldText">80</span> %</b><input id="labYield" type="range" min="65" max="90" step="1" value="80"></label></div>
+          <div class="lab-result"><span class="lab-result-mark">✓</span><span><b id="labMessage">Escenario listo para comparar</b><small>La línea punteada representa la meta diaria del consumo definido en el cotizador.</small></span><button type="button" id="syncLab">Usar datos del cotizador</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-section"><div class="container closing-inner"><div class="closing-icon"><svg viewBox="0 0 40 40"><path d="M6 9h8l6 19 6-19h8L23 33h-7L6 9Z"/><path d="m23 18 6 1-5 8-1-5-5-1 5-8v5Z" class="brand-bolt"/></svg></div><div><span class="section-tag">SIGUIENTE PASO</span><h2>El mejor diseño empieza<br>por <em>hacer las preguntas correctas.</em></h2><p>Explora el laboratorio eléctrico interactivo: conecta la luz con corriente, voltaje y potencia, y prueba qué ocurre al cambiar las condiciones.</p></div><a class="button button-primary closing-lab-button" href="laboratorio.html">Abrir laboratorio eléctrico</a></div></section>
+  </main>
+  <footer class="footer"><div class="container footer-main"><a class="brand footer-brand" href="#inicio"><span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M6 9h8l6 19 6-19h8L23 33h-7L6 9Z"/><path d="m23 18 6 1-5 8-1-5-5-1 5-8v5Z" class="brand-bolt"/></svg></span><span class="brand-name">VOLTRA<span>.</span><small>A01744151</small></span></a><p>Diseño y dimensionamiento de sistemas fotovoltaicos para hogares y negocios.</p></div><div class="container footer-legal"><span>© 2026 VOLTRA · Soluciones fotovoltaicas</span><span>Estimaciones preliminares sujetas a evaluación técnica y comercial.</span></div><div class="container footer-back-row"><a class="footer-back-top" href="#inicio">Volver al inicio <span aria-hidden="true">↑</span></a></div></footer>
+</body>
+</html>

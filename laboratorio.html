@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09213b">
+  <meta name="description" content="Laboratorio interactivo VOLTRA: explora cómo la luz produce electricidad en un panel solar y cómo influyen el ángulo, la sombra, la temperatura y la carga.">
+  <title>Laboratorio fotovoltaico | VOLTRA</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23071e3a'/%3E%3Cpath d='M13 17h12l8 25 8-25h11L38 51H27z' fill='%237de3a0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="laboratorio.css">
+  <script src="laboratorio.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#experimento">Saltar al experimento</a>
+  <header class="lab-topbar">
+    <a class="brand" href="index.html#inicio" aria-label="VOLTRA, volver al inicio">
+      <span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M6 9h8l6 19 6-19h8L23 33h-7L6 9Z"/><path d="m23 18 6 1-5 8-1-5-5-1 5-8v5Z" class="brand-bolt"/></svg></span>
+      <span class="brand-name">VOLTRA<span>.</span><small>A01744151</small></span>
+    </a>
+    <a class="back-home" href="index.html#inicio">Volver al cotizador</a>
+  </header>
+  <main>
+    <section class="lab-hero">
+      <div class="hero-glow"></div>
+      <div class="hero-content">
+        <span class="eyebrow">LABORATORIO FOTOVOLTAICO</span>
+        <h1>¿Cómo se convierte la luz<br><em>en electricidad?</em></h1>
+        <p>Explora el movimiento de los fotones, la separación de cargas y cómo influyen la orientación, la sombra, la temperatura y la resistencia eléctrica.</p>
+        <a class="primary-button" href="#experimento">Abrir laboratorio interactivo</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-sun">✦</div><div class="sun-ray"></div>
+        <div class="hero-panel"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="hero-zap">ϟ</span>
+      </div>
+    </section>
+
+    <section class="experiment-wrap" id="experimento">
+      <div class="experiment-grid">
+        <article class="simulation-card">
+          <div class="card-kicker"><span>01 / EXPERIMENTO VIRTUAL</span><b>MODELO DIDÁCTICO</b></div>
+          <div class="scene" id="scene" data-orientation="direct">
+            <div class="scene-label">FOTONES <span aria-hidden="true">↓</span></div>
+            <div class="scene-sun" aria-hidden="true"><span>☀</span></div>
+            <div class="photon photon-a"></div><div class="photon photon-b"></div><div class="photon photon-c"></div><div class="photon photon-d"></div><div class="photon photon-e"></div>
+            <div class="pv-module" aria-label="Panel solar de demostración"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="circuit-wire"></div><div class="electron electron-a">e−</div><div class="electron electron-b">e−</div><div class="electron electron-c">e−</div>
+            <div class="load-icon" aria-hidden="true">ϟ</div><div class="scene-caption">CARGAS EN MOVIMIENTO <span>↻</span></div>
+          </div>
+          <div class="legend"><span><i class="dot-photon"></i>Fotones incidentes</span><span><i class="dot-charge"></i>Portadores de carga</span><span><i class="dot-power"></i>Energía hacia la carga</span></div>
+          <p class="explain" id="explanation" aria-live="polite">La luz absorbida genera portadores de carga; la unión del semiconductor los separa y el circuito permite entregar potencia eléctrica.</p>
+          <div class="concept-strip"><div><b>1</b><span><strong>La luz llega</strong><small>Los fotones entregan energía al semiconductor.</small></span></div><div><b>2</b><span><strong>Las cargas se separan</strong><small>La celda crea una diferencia de potencial.</small></span></div><div><b>3</b><span><strong>Circula corriente</strong><small>Un circuito cerrado alimenta una carga.</small></span></div></div>
+        </article>
+
+        <aside class="controls-card">
+          <div class="control-heading"><span class="step">02</span><div><h2>Controla la luz</h2><p>Mueve los controles y observa la simulación.</p></div></div>
+          <div class="orientation-buttons" role="group" aria-label="Orientación del panel">
+            <button type="button" class="orientation active" data-angle="0" data-mode="direct" aria-pressed="true">☀ Directo</button>
+            <button type="button" class="orientation" data-angle="45" data-mode="tilted" aria-pressed="false">◐ Inclinado</button>
+            <button type="button" class="orientation" data-angle="180" data-mode="down" aria-pressed="false">◔ Cara abajo</button>
+          </div>
+          <label class="range-control" for="angle"><span>Desviación respecto al Sol</span><b><output id="angleOut">0</output>°</b><input id="angle" type="range" min="0" max="180" step="1" value="0"><small>0°: incidencia frontal · 90°: de canto · 180°: cara opuesta</small></label>
+          <label class="range-control" for="irradiance"><span>Irradiancia</span><b><output id="irradianceOut">800</output> W/m²</b><input id="irradiance" type="range" min="100" max="1000" step="10" value="800"></label>
+          <label class="range-control" for="shade"><span>Sombra equivalente</span><b><output id="shadeOut">0</output>%</b><input id="shade" type="range" min="0" max="80" step="1" value="0"></label>
+          <label class="range-control" for="temperature"><span>Temperatura de celda</span><b><output id="temperatureOut">25</output> °C</b><input id="temperature" type="range" min="0" max="70" step="1" value="25"></label>
+          <label class="range-control" for="resistance"><span>Resistencia de carga</span><b><output id="resistanceOut">100</output> Ω</b><input id="resistance" type="range" min="5" max="500" step="5" value="100"></label>
+          <div class="action-row"><button type="button" class="secondary-button" id="reset">↺ Reiniciar</button><button type="button" class="secondary-button" id="motionToggle" aria-pressed="false">Ⅱ Pausar animación</button></div>
+          <p class="model-note">Los valores ilustran tendencias eléctricas de un módulo hipotético; no sustituyen la ficha técnica ni el diseño de una instalación real.</p>
+        </aside>
+      </div>
+      <section class="readings" aria-labelledby="readingsTitle">
+        <div class="readings-heading"><div><span class="eyebrow">SALIDA ELÉCTRICA</span><h2 id="readingsTitle">¿Qué está recibiendo la carga?</h2></div><p>La potencia combina el voltaje disponible con la corriente que circula.</p></div>
+        <div class="reading-grid"><article><span>Voltaje</span><b><output id="voltage">0.0</output> <small>V</small></b><p>Diferencia de potencial</p></article><article><span>Corriente</span><b><output id="current">0.00</output> <small>A</small></b><p>Flujo de carga eléctrica</p></article><article class="power-reading"><span>Potencia entregada</span><b><output id="power">0</output> <small>W</small></b><p>Voltaje × corriente</p></article><article><span>Energía en 1 hora</span><b><output id="energy">0</output> <small>Wh</small></b><p>Potencia × tiempo</p></article></div>
+        <div class="formula-row"><span>Relación del circuito</span><strong>P = V × I</strong><span id="loadStatus" aria-live="polite">Ajusta los controles para explorar.</span></div>
+      </section>
+      <section class="challenge-card"><div><span class="eyebrow">PRUEBA Y COMPARA</span><h2>Reto rápido</h2><p id="challengeText">Sin cambiar la orientación, aumenta la irradiancia. ¿Qué variable sube con mayor claridad?</p></div><div class="challenge-buttons"><button type="button" data-challenge="sun">Más irradiancia</button><button type="button" data-challenge="shade">Añadir sombra</button><button type="button" data-challenge="hot">Calentar panel</button></div><p class="challenge-feedback" id="challengeFeedback" aria-live="polite">Elige una prueba y mira cómo responden las lecturas.</p></section>
+    </section>
+  </main>
+  <footer class="lab-footer"><a class="brand" href="index.html#inicio" aria-label="VOLTRA, inicio"><span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M6 9h8l6 19 6-19h8L23 33h-7L6 9Z"/><path d="m23 18 6 1-5 8-1-5-5-1 5-8v5Z" class="brand-bolt"/></svg></span><span class="brand-name">VOLTRA<span>.</span><small>A01744151</small></span></a><p>La luz es energía. El circuito la convierte en trabajo útil.</p><a href="index.html#inicio">Volver al cotizador</a></footer>
+</body>
+</html>
